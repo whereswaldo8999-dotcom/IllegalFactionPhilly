@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illegal Faction Philly Drops</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e8000d;--red2:#bf0010;--text:#fff;--muted:#9a7a7a;
+  --border:rgba(232,0,13,.4);--glow:0 0 32px rgba(232,0,13,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:"Rajdhani",sans-serif;color:var(--text);background:#000;overflow-x:hidden}
+@font-face{font-family:"AnotherDanger";src:url("./fonts/Another Danger Slanted - Demo.otf") format("opentype");font-display:swap}
+#bg-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;filter:brightness(.45) blur(1px)}
+#video-overlay{position:fixed;inset:0;z-index:1;background:rgba(0,0,0,.72);pointer-events:none}
+.r{color:var(--red)}.w{color:#fff}.wrap{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:28px 32px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(232,0,13,.35)}
+.headerLeft{flex:1}.headerCenter{flex:0 0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.title{font-family:"AnotherDanger","Rajdhani",sans-serif;font-size:clamp(1.7rem,3.6vw,3.8rem);font-weight:normal;letter-spacing:clamp(2px,.4vw,5px);line-height:1;white-space:nowrap;text-shadow:0 0 28px rgba(232,0,13,.35)}
+.subtitle{margin-top:7px;font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-align:center}
+.headerRight{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0}
+.musicBtn{display:flex;align-items:center;gap:7px;background:rgba(20,10,10,.45);border:1px solid rgba(232,0,13,.35);color:var(--text);backdrop-filter:blur(6px);padding:10px 16px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s;white-space:nowrap}
+.musicBtn:hover{border-color:var(--red);box-shadow:0 0 14px rgba(232,0,13,.55);color:var(--red)}
+.logoBox{width:90px;height:90px;border:3px solid var(--red);border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(232,0,13,.16),rgba(0,0,0,.6));box-shadow:var(--glow);flex-shrink:0}
+.logoBox img{width:85%;height:85%;object-fit:contain;filter:drop-shadow(0 0 8px rgba(232,0,13,.6))}
+.nav{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+.navBtn{display:flex;align-items:center;gap:8px;background:rgba(20,10,10,.4);backdrop-filter:blur(6px);border:1px solid rgba(232,0,13,.4);border-radius:10px;padding:12px 18px;color:var(--text);font-family:inherit;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.navBtn.active{background:rgba(232,0,13,.15);border-color:var(--red);box-shadow:0 0 16px rgba(232,0,13,.3)}
+.container{margin-top:22px;background:rgba(10,6,6,.52);backdrop-filter:blur(8px);border:2px solid rgba(232,0,13,.4);border-radius:18px;box-shadow:0 0 60px rgba(0,0,0,.7),0 0 40px rgba(232,0,13,.15);padding:28px;position:relative;overflow:hidden}
+.container::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--red),var(--red2),transparent)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:20px;background:rgba(5,3,3,.45);border:1px solid rgba(232,0,13,.3);border-radius:14px;padding:16px 20px}
+.filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.filters label{color:var(--muted);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+.csDrop{position:relative;display:inline-block}.csBtn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0d0707;border:2px solid rgba(232,0,13,.35);color:var(--text);padding:10px 14px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;min-width:145px}
+.csChev{display:inline-block;width:7px;height:7px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg) translateY(-2px)}
+.csPanel{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;background:#0a0505;border:2px solid var(--red);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.85),0 0 20px rgba(232,0,13,.2);z-index:200;overflow:hidden;opacity:0;transform:translateY(-6px) scaleY(.95);pointer-events:none;transition:.15s}
+.csPanel.open{opacity:1;transform:translateY(0) scaleY(1);pointer-events:auto}.csOpt{padding:11px 16px;cursor:pointer;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(232,0,13,.1)}.csOpt:hover,.csOpt.sel{background:rgba(232,0,13,.14);color:var(--red)}
+.btnGroup{display:flex;gap:10px;align-items:center}.shuffleBtn,.clearBtn{display:flex;align-items:center;gap:8px;background:rgba(20,5,5,.4);border:2px solid rgba(232,0,13,.4);color:var(--muted);backdrop-filter:blur(6px);border-radius:12px;padding:13px 20px;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.shuffleBtn:hover,.clearBtn:hover{background:rgba(232,0,13,.15);border-color:var(--red);color:#fff;box-shadow:0 0 20px rgba(232,0,13,.3);transform:translateY(-2px)}
+.dropBtn{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:none;border-radius:12px;padding:14px 36px;font-family:inherit;font-size:16px;font-weight:900;letter-spacing:3px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 28px rgba(232,0,13,.6),0 4px 16px rgba(0,0,0,.5);transition:.25s;animation:pulseDrop 2.5s ease-in-out infinite}
+.dropBtn:disabled{opacity:.5;cursor:not-allowed;animation:none}
+@keyframes pulseDrop{50%{box-shadow:0 0 55px rgba(232,0,13,.9),0 0 80px rgba(232,0,13,.3)}}
+.sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(232,0,13,.3);font-size:13px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+.sectionTitle .left{display:flex;gap:10px;align-items:center}.sl{color:var(--red);font-size:15px;text-shadow:0 0 10px rgba(232,0,13,.55)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}.card{background:linear-gradient(160deg,rgba(17,8,8,.55),rgba(7,4,4,.55));backdrop-filter:blur(4px);border:2px solid rgba(232,0,13,.4);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 0 20px rgba(232,0,13,.2);transition:.3s ease;position:relative}
+.card:hover{transform:translateY(-12px) scale(1.03);border-color:var(--red);box-shadow:0 0 55px rgba(232,0,13,.65),0 22px 44px rgba(0,0,0,.65)}
+.imgBox{height:200px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(232,0,13,.15) 0%,transparent 70%);border-bottom:1px solid rgba(232,0,13,.25);position:relative;overflow:hidden}
+.imgBox img{max-width:85%;max-height:150px;object-fit:contain;filter:drop-shadow(0 4px 20px rgba(232,0,13,.4)) drop-shadow(0 0 18px rgba(232,0,13,.55));transition:.3s;position:relative;z-index:1;animation:gunFloat 3s ease-in-out infinite}
+.card[data-name="AR"] .imgBox img{transform:scale(1.25)}
+.cardBody{padding:16px 18px 18px}.itemName{font-size:22px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}.itemCat{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.badge{display:inline-block;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;background:rgba(232,0,13,.2);border:1px solid var(--red);color:#fff;box-shadow:0 0 12px rgba(232,0,13,.3)}
+.acquired{display:flex;flex-wrap:wrap;gap:10px;min-height:42px;align-items:center;max-height:220px;overflow:auto;padding-right:4px}.pill{display:flex;align-items:center;gap:8px;padding:9px 16px;background:rgba(15,8,8,.9);border:1px solid rgba(232,0,13,.4);border-radius:8px;font-size:14px;font-weight:900;letter-spacing:1px}.pill img{width:24px;height:24px;object-fit:contain}.pill .pr{font-size:11px;letter-spacing:2px;background:rgba(232,0,13,.2);border:1px solid var(--red);padding:2px 8px;border-radius:4px}.noItems{color:var(--muted);font-weight:800;font-size:15px}
+.footer{text-align:center;margin:28px 0 8px;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);z-index:100}.modal.open{display:flex}
+.tierBox,.spinBox,.victoryBox{background:rgba(10,4,4,.72);backdrop-filter:blur(12px);border:3px solid var(--red);border-radius:20px;box-shadow:0 0 80px rgba(232,0,13,.5);padding:26px;animation:popIn .3s ease}
+.tierBox{width:min(580px,94vw)}.spinBox{width:min(560px,94vw)}.victoryBox{width:min(820px,94vw);max-height:90vh;overflow:auto;text-align:center}
+.modalHead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(232,0,13,.3);padding-bottom:14px;margin-bottom:20px}.modalHead h2{font-size:30px;font-weight:900;color:var(--red);letter-spacing:2px;text-transform:uppercase}
+.tierGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.tierChoice{background:rgba(20,5,5,.5);border:2px solid rgba(232,0,13,.4);border-radius:14px;padding:18px;color:#fff;font-family:inherit;font-size:18px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s}.tierChoice:hover{border-color:var(--red);box-shadow:0 0 25px rgba(232,0,13,.45);transform:translateY(-3px)}
+.spinCount{font-size:12px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1.5px;margin-top:5px}.oddsBar{display:flex;gap:8px;margin-bottom:14px;background:rgba(5,3,3,.7);border:1px solid rgba(232,0,13,.2);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);align-items:center}.oddsFill{height:6px;border-radius:3px;background:var(--red);transition:width .4s}
+.reelWindow{height:360px;overflow:hidden;border-radius:14px;background:rgba(7,4,4,.7);border:1px solid rgba(232,0,13,.3);position:relative}.reelWindow::before,.reelWindow::after{content:"";position:absolute;left:0;right:0;height:110px;pointer-events:none;z-index:2}.reelWindow::before{top:0;background:linear-gradient(to bottom,rgba(7,4,4,.9),transparent)}.reelWindow::after{bottom:0;background:linear-gradient(to top,rgba(7,4,4,.9),transparent)}.reelLine{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:3px;background:var(--red);box-shadow:0 0 20px var(--red),0 0 8px #fff;z-index:3}.reelTrack{display:flex;flex-direction:column;will-change:transform}.reelItem{height:120px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 24px;border-bottom:1px solid rgba(232,0,13,.1)}.reelItem img{height:78px;width:78px;object-fit:contain}.reelItem span{font-size:20px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.modalActions{margin-top:18px;display:flex;justify-content:flex-end;gap:12px}.btnModal{border:none;border-radius:10px;padding:13px 30px;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer}.btnSpin{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 0 24px rgba(232,0,13,.5)}.btnClose{background:rgba(30,15,15,.9);border:1px solid rgba(232,0,13,.3);color:var(--muted)}
+.multiResults{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}.resultCard{background:rgba(7,4,4,.7);border:1px solid rgba(232,0,13,.35);border-radius:14px;padding:16px}.resultCard img{width:130px;height:100px;object-fit:contain}.resultName{font-size:24px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin:8px 0}
+@keyframes gunFloat{0%{transform:translateY(0px)}50%{transform:translateY(-12px)}100%{transform:translateY(0px)}}@keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}@keyframes flashFade{0%{opacity:.8}100%{opacity:0}}.shuffleBtn.shake{animation:shake .45s}@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none}#screenFlash{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(232,0,13,.55),transparent 65%)}#screenFlash.flash{animation:flashFade .7s ease-out forwards}
+
+#introFade{
+  position:fixed;
+  inset:0;
+  background:#000;
+  z-index:10000;
+  pointer-events:none;
+  animation:introFadeOut 2.4s ease forwards;
+}
+@keyframes introFadeOut{
+  0%{opacity:1}
+  45%{opacity:1}
+  100%{opacity:0;visibility:hidden}
+}
+.wrap,.container,.header,.nav,.footer{
+  animation:pageSmoothIn 2.2s ease forwards;
+}
+@keyframes pageSmoothIn{
+  0%{opacity:0;transform:translateY(18px)}
+  45%{opacity:0;transform:translateY(18px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:750px){.title{font-size:clamp(1.1rem,5vw,2rem)}.header{flex-wrap:wrap}.headerRight{flex-wrap:wrap;justify-content:center}.logoBox{width:68px;height:68px}.controls{flex-direction:column;align-items:stretch}.btnGroup{flex-direction:column;width:100%}.shuffleBtn,.clearBtn,.dropBtn{width:100%;justify-content:center}.tierGrid{grid-template-columns:1fr}.wrap{padding:18px 16px}}
+</style>
+</head>
+<body>
+<div id="introFade"></div>
+<video id="bg-video" autoplay muted loop playsinline><source src="./background.mp4" type="video/mp4"></video>
+<div id="video-overlay"></div>
+
+<div class="wrap">
+  <header class="header">
+    <div class="headerLeft"></div>
+    <div class="headerCenter">
+      <div class="title"><span class="w">ILLEGAL FACTION </span><span class="r">PHILLY DROPS</span></div>
+      <div class="subtitle">SPIN FOR EXCLUSIVE <span class="r">ILLEGAL FACTION</span> DROPS.</div>
+    </div>
+    <div class="headerRight">
+      <button class="musicBtn" id="playBtn" onclick="togglePlay()">▶ PLAY MUSIC</button>
+      <button class="musicBtn" id="muteBtn" onclick="toggleMute()">🔇 MUTE</button>
+      <div class="logoBox"><img src="philly logo.png" alt="Philly Logo"></div>
+    </div>
+  </header>
+
+  <div class="nav">
+    <button class="navBtn active">◎ FACTION DROPS</button>
+  </div>
+
+  <main class="container">
+    <div class="controls">
+      <div class="filters">
+        <label>Rarity</label>
+        <div class="csDrop" id="rarityDrop">
+          <button class="csBtn" type="button"><span class="csVal">ALL</span><span class="csChev"></span></button>
+          <div class="csPanel">
+            <div class="csOpt sel" data-val="all">ALL</div>
+            <div class="csOpt" data-val="legendary">LEGENDARY</div>
+          </div>
+        </div>
+        <label>Category</label>
+        <div class="csDrop" id="categoryDrop">
+          <button class="csBtn" type="button"><span class="csVal">ALL</span><span class="csChev"></span></button>
+          <div class="csPanel">
+            <div class="csOpt sel" data-val="all">ALL</div>
+            <div class="csOpt" data-val="Pistols">PISTOLS</div>
+            <div class="csOpt" data-val="Pistol">PISTOL</div>
+          </div>
+        </div>
+      </div>
+      <div class="btnGroup">
+        <button class="shuffleBtn" id="shuffleBtn">↝ SHUFFLE</button>
+        <button class="dropBtn" id="dropBtn">▼ DROP</button>
+      </div>
+    </div>
+
+    <div class="sectionTitle"><span class="left"><span class="sl">//</span> AVAILABLE ITEMS</span></div>
+    <div class="grid" id="itemGrid"></div>
+
+    <div class="sectionTitle">
+      <span class="left"><span class="sl">//</span> ACQUIRED ITEMS</span>
+      <button class="clearBtn" id="clearBtn">CLEAR</button>
+    </div>
+    <div class="acquired" id="acquiredGrid"><div class="noItems">No items acquired yet.</div></div>
+  </main>
+
+  <div class="footer">ILLEGAL FACTION <span class="r">PHILLY DROPS</span></div>
+</div>
+
+<!-- Tier Selection Modal -->
+<div class="modal" id="tierModal">
+  <div class="tierBox">
+    <div class="modalHead">
+      <h2>Select Faction Tier</h2>
+      <button class="btnModal btnClose" id="closeTier">CLOSE</button>
+    </div>
+    <div class="tierGrid">
+      <button class="tierChoice" data-tier="test">Test Drop<br><span>2 Spins</span></button>
+      <button class="tierChoice" data-tier="tier1">Tier 1<br><span>4 Spins</span></button>
+      <button class="tierChoice" data-tier="tier15">Tier 1.5<br><span>6 Spins</span></button>
+      <button class="tierChoice" data-tier="tier2">Tier 2<br><span>8 Spins</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Spin Modal -->
+<div class="modal" id="spinModal">
+  <div class="spinBox">
+    <div class="modalHead">
+      <div>
+        <h2>SPIN DROP</h2>
+        <div class="spinCount" id="spinCount">ROLL 1 OF 2</div>
+      </div>
+      <span style="color:var(--muted);font-weight:800;font-size:13px;letter-spacing:1px;" id="spinStatus">AUTO ROLLING</span>
+    </div>
+
+    <div class="oddsBar">
+      <span style="flex:1;text-align:right">AR</span>
+      <div style="flex:3;background:rgba(232,0,13,.15);border-radius:3px;height:6px;overflow:hidden"><div class="oddsFill" id="oddsFillA" style="width:30%"></div></div>
+      <span style="flex:0 0 auto;padding:0 4px;font-size:11px" id="oddsPctA">30%</span>
+      <span style="flex:0 0 16px;text-align:center;color:rgba(232,0,13,.5)">|</span>
+      <span style="flex:0 0 auto;padding:0 4px;font-size:11px" id="oddsPctB">70%</span>
+      <div style="flex:3;background:rgba(232,0,13,.15);border-radius:3px;height:6px;overflow:hidden"><div class="oddsFill" id="oddsFillB" style="width:70%"></div></div>
+      <span style="flex:1">TAN G2C</span>
+    </div>
+
+    <div class="reelWindow"><div class="reelLine"></div><div class="reelTrack" id="reelTrack"></div></div>
+    <div class="modalActions"><button class="btnModal btnClose" id="closeSpin">CLOSE</button></div>
+  </div>
+</div>
+
+<!-- Victory Modal -->
+<div class="modal" id="victoryModal">
+  <div class="victoryBox">
+    <div class="modalHead">
+      <h2>DROPS WON:</h2>
+      <span style="color:var(--muted);font-weight:800;font-size:13px;letter-spacing:1px;" id="victoryCount">0 ITEMS</span>
+    </div>
+    <div class="multiResults" id="victoryResults"></div>
+    <div class="modalActions" style="justify-content:center"><button class="btnModal btnSpin" id="collectBtn">COLLECT ALL</button></div>
+  </div>
+</div>
+
+<audio id="bgAudio" loop preload="auto"><source src="Leaf Ward - They Forgot 3 (Shot by @TayyofficialFilms)  (Prod. by AyoTrell).mp3" type="audio/mpeg"></audio>
+<canvas id="confettiCanvas"></canvas><div id="screenFlash"></div>
+
+<script>
+const ITEMS = [
+  { name:"AR", rarity:"legendary", category:"Pistols", image:"arrrr-removebg-preview.png", baseWeight:30 },
+  { name:"TAN G2C", rarity:"legendary", category:"Pistol", image:"tan_g2c-removebg-preview.png", baseWeight:70 }
+];
+const TIERS = {
+  test:{label:"Test Drop",spins:2},
+  tier1:{label:"Tier 1",spins:4},
+  tier15:{label:"Tier 1.5",spins:6},
+  tier2:{label:"Tier 2",spins:8}
+};
+const ITEM_H=120, WIN_IDX=23;
+let acquired=[], currentDropResults=[], selectionCounts={AR:0,"TAN G2C":0};
+let curRarity="all", curCat="all", spinning=false, _playing=false;
+
+const itemGrid=document.getElementById("itemGrid"), acqGrid=document.getElementById("acquiredGrid");
+const tierModal=document.getElementById("tierModal"), spinModal=document.getElementById("spinModal"), victModal=document.getElementById("victoryModal");
+const reelTrack=document.getElementById("reelTrack"), bgAudio=document.getElementById("bgAudio"), bgVideo=document.getElementById("bg-video");
+
+function togglePlay(){
+  const btn=document.getElementById("playBtn");
+  if(!_playing){ bgVideo.play().catch(()=>{}); bgAudio.play().catch(()=>{}); _playing=true; btn.textContent="⏸ PAUSE"; }
+  else{ bgVideo.pause(); bgAudio.pause(); _playing=false; btn.textContent="▶ PLAY MUSIC"; }
+}
+function toggleMute(){ bgAudio.muted=!bgAudio.muted; document.getElementById("muteBtn").textContent=bgAudio.muted?"🔊 UNMUTE":"🔇 MUTE"; }
+
+function initDropdown(id,onChange){
+  const wrap=document.getElementById(id), btn=wrap.querySelector(".csBtn"), panel=wrap.querySelector(".csPanel"), opts=wrap.querySelectorAll(".csOpt");
+  btn.addEventListener("click",e=>{e.stopPropagation();const open=panel.classList.contains("open");closeAllDropdowns();if(!open)panel.classList.add("open")});
+  opts.forEach(opt=>opt.addEventListener("click",()=>{opts.forEach(o=>o.classList.remove("sel"));opt.classList.add("sel");btn.querySelector(".csVal").textContent=opt.textContent.trim();closeAllDropdowns();onChange(opt.dataset.val)}));
+}
+function closeAllDropdowns(){document.querySelectorAll(".csPanel.open").forEach(p=>p.classList.remove("open"))}
+document.addEventListener("click",closeAllDropdowns);
+initDropdown("rarityDrop",v=>{curRarity=v;renderItems()}); initDropdown("categoryDrop",v=>{curCat=v;renderItems()});
+
+function renderItems(){
+  const list=ITEMS.filter(i=>(curRarity==="all"||i.rarity===curRarity)&&(curCat==="all"||i.category===curCat));
+  itemGrid.innerHTML=list.map(item=>`
+    <div class="card ${item.rarity}" data-name="${item.name}">
+      <div class="imgBox"><img src="${item.image}" alt="${item.name}" loading="lazy"></div>
+      <div class="cardBody"><div class="itemName">${item.name}</div><div class="itemCat">${item.category}</div><span class="badge ${item.rarity}">${item.rarity}</span></div>
+    </div>`).join("") || `<div style="color:var(--muted);font-weight:800;padding:12px 0;">No items match filter.</div>`;
+}
+function renderAcquired(){
+  if(!acquired.length){acqGrid.innerHTML=`<div class="noItems">No items acquired yet.</div>`;return}
+  acqGrid.innerHTML=acquired.map(item=>`
+    <div class="pill"><img src="${item.image}" alt="${item.name}">${item.name}<span class="pr">${item.rarity}</span></div>
+  `).join("");
+}
+function clearAcquired(){acquired=[];renderAcquired()}
+
+function getDynamicWeights(){
+  const arCount=selectionCounts["AR"], pistolCount=selectionCounts["TAN G2C"];
+  let ar=30, pistol=70;
+  const diff=pistolCount-arCount;
+  ar += Math.max(-15, Math.min(15, diff*3));
+  ar = Math.max(15, Math.min(45, ar));
+  pistol = 100-ar;
+  if(pistol<45){pistol=45;ar=55}
+  if(pistol>85){pistol=85;ar=15}
+  return [ar,pistol];
+}
+function updateOddsUI(weights){
+  const ar=Math.round(weights[0]), pistol=100-ar;
+  document.getElementById("oddsPctA").textContent=ar+"%";
+  document.getElementById("oddsPctB").textContent=pistol+"%";
+  document.getElementById("oddsFillA").style.width=ar+"%";
+  document.getElementById("oddsFillB").style.width=pistol+"%";
+}
+function weightedPick(){
+  const weights=getDynamicWeights();
+  updateOddsUI(weights);
+  const roll=Math.random()*100;
+  return roll<weights[0]?ITEMS[0]:ITEMS[1];
+}
+function shuffleChances(){
+  const btn=document.getElementById("shuffleBtn");
+  updateOddsUI(getDynamicWeights());
+  btn.classList.add("shake"); btn.textContent="✓ SHUFFLED";
+  setTimeout(()=>{btn.classList.remove("shake");btn.textContent="↝ SHUFFLE"},1200);
+}
+
+function buildReelItems(winner){
+  const other=ITEMS.find(i=>i!==winner), startIdx=Math.random()>.5?0:1, arr=[];
+  for(let i=0;i<22;i++)arr.push(ITEMS[(startIdx+i)%2]);
+  arr.push(other,winner,other); return arr;
+}
+function populateReel(arr){
+  reelTrack.innerHTML=arr.map(item=>`<div class="reelItem"><img src="${item.image}" alt="${item.name}"><span>${item.name}</span></div>`).join("");
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+async function startTierDrop(tierKey){
+  if(spinning)return;
+  tierModal.classList.remove("open");
+  const tier=TIERS[tierKey];
+  currentDropResults=[]; spinning=true;
+  document.getElementById("dropBtn").disabled=true;
+  document.getElementById("spinStatus").textContent=`${tier.label.toUpperCase()} AUTO ROLLING`;
+  spinModal.classList.add("open");
+
+  for(let i=1;i<=tier.spins;i++){
+    document.getElementById("spinCount").textContent=`ROLL ${i} OF ${tier.spins}`;
+    const winner=weightedPick();
+    currentDropResults.push(winner);
+    selectionCounts[winner.name]++;
+
+    reelTrack.style.transition="none"; reelTrack.style.transform="translateY(0)";
+    populateReel(buildReelItems(winner));
+    reelTrack.getBoundingClientRect();
+    const targetY=-(WIN_IDX*ITEM_H-(360/2-ITEM_H/2));
+    reelTrack.style.transition="transform 2.15s cubic-bezier(0.08,0.82,0.22,1)";
+    reelTrack.style.transform=`translateY(${targetY}px)`;
+    await wait(2600);
+  }
+
+  spinModal.classList.remove("open");
+  spinning=false; document.getElementById("dropBtn").disabled=false;
+  showVictory(currentDropResults);
+}
+function openTierModal(){if(!spinning)tierModal.classList.add("open")}
+
+function showVictory(results){
+  document.getElementById("victoryCount").textContent=`${results.length} ITEMS`;
+  document.getElementById("victoryResults").innerHTML=results.map(item=>`
+    <div class="resultCard"><img src="${item.image}" alt="${item.name}"><div class="resultName">${item.name}</div><div style="color:var(--muted);font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">${item.category}</div><span class="badge ${item.rarity}">${item.rarity}</span></div>
+  `).join("");
+  victModal.classList.add("open"); launchConfetti();
+}
+function launchConfetti(){
+  const flash=document.getElementById("screenFlash"); flash.classList.remove("flash"); void flash.offsetWidth; flash.classList.add("flash");
+  const canvas=document.getElementById("confettiCanvas"), ctx=canvas.getContext("2d");
+  canvas.width=innerWidth; canvas.height=innerHeight;
+  const colors=["#e8000d","#ff3333","#fff","#bf0010","#ff6666"], parts=Array.from({length:160},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height*.4-canvas.height*.25,w:Math.random()*10+4,h:Math.random()*6+3,c:colors[Math.floor(Math.random()*colors.length)],s:Math.random()*3+1.5,d:(Math.random()-.5)*2.5,r:Math.random()*6,rs:(Math.random()-.5)*.18}));
+  let start=null; const dur=3600, fade=2600;
+  function frame(t){if(!start)start=t;const e=t-start,a=e>fade?1-(e-fade)/(dur-fade):1;ctx.clearRect(0,0,canvas.width,canvas.height);parts.forEach(p=>{p.y+=p.s;p.x+=p.d;p.r+=p.rs;ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}); if(e<dur)requestAnimationFrame(frame); else ctx.clearRect(0,0,canvas.width,canvas.height)}
+  requestAnimationFrame(frame);
+}
+
+document.getElementById("dropBtn").onclick=openTierModal;
+document.getElementById("shuffleBtn").onclick=shuffleChances;
+document.getElementById("clearBtn").onclick=clearAcquired;
+document.getElementById("closeTier").onclick=()=>tierModal.classList.remove("open");
+document.getElementById("closeSpin").onclick=()=>{ if(!spinning)spinModal.classList.remove("open") };
+document.querySelectorAll(".tierChoice").forEach(btn=>btn.onclick=()=>startTierDrop(btn.dataset.tier));
+document.getElementById("collectBtn").onclick=()=>{acquired.unshift(...currentDropResults);currentDropResults=[];victModal.classList.remove("open");renderAcquired()};
+
+renderItems(); renderAcquired(); updateOddsUI(getDynamicWeights()); populateReel(buildReelItems(ITEMS[0]));
+</script>
+</body>
+</html>
